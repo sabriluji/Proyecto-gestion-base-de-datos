@@ -1,0 +1,125 @@
+{
+  "diagramId": "clases",
+  "diagramName": "Diagrama de Clases",
+  "nodes": [
+    {
+      "id": "Donante",
+      "label": "Donante\nIdDonante (PK)\nNombre\nCorreo\nIdentificadorFiscal",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 40,
+      "y": 40,
+      "w": 200,
+      "h": 110
+    },
+    {
+      "id": "Lote",
+      "label": "Lote\nIdLote (PK)\nIdDonante (FK)\nIdAlimento (FK)\nRecepcion\nCaducidad\nExistencia",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#92400e;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 320,
+      "y": 40,
+      "w": 200,
+      "h": 130
+    },
+    {
+      "id": "Salida",
+      "label": "SalidaLote\nIdSalida (PK)\nIdDetalle (FK)\nIdLote (FK)\nCantidad\nFecha",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#db2777;fontColor=#9d174d;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 600,
+      "y": 40,
+      "w": 200,
+      "h": 110
+    },
+    {
+      "id": "Usuario",
+      "label": "Usuario\nIdUsuario (PK)\nUsername\nPasswordHash\nEmail\nRol\nOrgId (FK)\nIdDonante (FK)\nFechaRegistro",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#312e81;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 40,
+      "y": 220,
+      "w": 200,
+      "h": 150
+    },
+    {
+      "id": "Alimento",
+      "label": "Alimento\nIdAlimento (PK)\nNombre\nUnidad",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 320,
+      "y": 220,
+      "w": 180,
+      "h": 90
+    },
+    {
+      "id": "Detalle",
+      "label": "DetalleSolicitud\nIdDetalle (PK)\nIdSolicitud (FK)\nIdAlimento (FK)\nCantidad",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#db2777;fontColor=#9d174d;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 600,
+      "y": 220,
+      "w": 200,
+      "h": 100
+    },
+    {
+      "id": "Organizacion",
+      "label": "Organizacion\nIdOrganizacion (PK)\nNombre\nZona\nDocumento",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#166534;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 40,
+      "y": 420,
+      "w": 200,
+      "h": 100
+    },
+    {
+      "id": "Solicitud",
+      "label": "Solicitud\nIdSolicitud (PK)\nFolio\nIdOrganizacion (FK)\nFecha\nEstado",
+      "style": "rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#166534;fontSize=11;fontFamily=Noto Sans JP;align=left;verticalAlign=top;spacing=6;",
+      "x": 600,
+      "y": 420,
+      "w": 200,
+      "h": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "r1",
+      "source": "Donante",
+      "target": "Lote"
+    },
+    {
+      "id": "r2",
+      "source": "Alimento",
+      "target": "Lote"
+    },
+    {
+      "id": "r3",
+      "source": "Organizacion",
+      "target": "Solicitud"
+    },
+    {
+      "id": "r4",
+      "source": "Solicitud",
+      "target": "Detalle"
+    },
+    {
+      "id": "r5",
+      "source": "Alimento",
+      "target": "Detalle"
+    },
+    {
+      "id": "r6",
+      "source": "Detalle",
+      "target": "Salida"
+    },
+    {
+      "id": "r7",
+      "source": "Lote",
+      "target": "Salida"
+    },
+    {
+      "id": "r8",
+      "source": "Donante",
+      "target": "Usuario"
+    },
+    {
+      "id": "r9",
+      "source": "Usuario",
+      "target": "Organizacion"
+    }
+  ]
+}

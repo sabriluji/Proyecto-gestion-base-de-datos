@@ -1,0 +1,260 @@
+{
+  "diagramId": "secuencia",
+  "diagramName": "Secuencia Surtido",
+  "nodes": [
+    {
+      "id": "P1",
+      "label": "Almacenista",
+      "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;",
+      "x": 60,
+      "y": 40,
+      "w": 150,
+      "h": 44
+    },
+    {
+      "id": "P2",
+      "label": "App Web",
+      "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;",
+      "x": 290,
+      "y": 40,
+      "w": 150,
+      "h": 44
+    },
+    {
+      "id": "P3",
+      "label": "API Node.js",
+      "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;",
+      "x": 520,
+      "y": 40,
+      "w": 160,
+      "h": 44
+    },
+    {
+      "id": "P4",
+      "label": "SQL Server",
+      "style": "rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;",
+      "x": 800,
+      "y": 40,
+      "w": 150,
+      "h": 44
+    },
+    {
+      "id": "M3T",
+      "label": "3. BEGIN TRANSACTION",
+      "style": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fontFamily=Noto Sans JP;",
+      "x": 675,
+      "y": 236,
+      "w": 145,
+      "h": 30
+    },
+    {
+      "id": "M8T",
+      "label": "8. COMMIT",
+      "style": "text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fontFamily=Noto Sans JP;",
+      "x": 675,
+      "y": 506,
+      "w": 120,
+      "h": 30
+    }
+  ],
+  "edges": [
+    {
+      "id": "L1",
+      "points": [
+        {
+          "x": 135,
+          "y": 84
+        },
+        {
+          "x": 135,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "points": [
+        {
+          "x": 365,
+          "y": 84
+        },
+        {
+          "x": 365,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "points": [
+        {
+          "x": 600,
+          "y": 84
+        },
+        {
+          "x": 600,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "points": [
+        {
+          "x": 875,
+          "y": 84
+        },
+        {
+          "x": 875,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "points": [
+        {
+          "x": 135,
+          "y": 130
+        },
+        {
+          "x": 365,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "points": [
+        {
+          "x": 365,
+          "y": 185
+        },
+        {
+          "x": 600,
+          "y": 185
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "points": [
+        {
+          "x": 600,
+          "y": 235
+        },
+        {
+          "x": 600,
+          "y": 268
+        },
+        {
+          "x": 665,
+          "y": 235
+        },
+        {
+          "x": 665,
+          "y": 268
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "points": [
+        {
+          "x": 600,
+          "y": 305
+        },
+        {
+          "x": 875,
+          "y": 305
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "points": [
+        {
+          "x": 875,
+          "y": 355
+        },
+        {
+          "x": 600,
+          "y": 355
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "points": [
+        {
+          "x": 600,
+          "y": 405
+        },
+        {
+          "x": 875,
+          "y": 405
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "points": [
+        {
+          "x": 600,
+          "y": 455
+        },
+        {
+          "x": 875,
+          "y": 455
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "points": [
+        {
+          "x": 600,
+          "y": 505
+        },
+        {
+          "x": 600,
+          "y": 538
+        },
+        {
+          "x": 665,
+          "y": 505
+        },
+        {
+          "x": 665,
+          "y": 538
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "points": [
+        {
+          "x": 600,
+          "y": 575
+        },
+        {
+          "x": 365,
+          "y": 575
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "points": [
+        {
+          "x": 365,
+          "y": 620
+        },
+        {
+          "x": 135,
+          "y": 620
+        }
+      ]
+    }
+  ]
+}

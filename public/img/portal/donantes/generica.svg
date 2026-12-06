@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Donante aliado">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/>
+      <stop offset="1" stop-color="#bbf7d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#g)"/>
+  <circle cx="450" cy="270" r="118" fill="#ffffff" opacity=".72"/>
+  <g fill="none" stroke="#15803d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M372 292h156l-18 86h-120z"/>
+    <path d="M410 292c0-34 18-58 40-58s40 24 40 58"/>
+    <path d="M430 240c8-26 30-42 52-40"/>
+  </g>
+  <path d="M450 412c-34-22-64-44-64-74 0-22 17-39 38-39 12 0 22 6 26 15 4-9 14-15 26-15 21 0 38 17 38 39 0 30-30 52-64 74z" fill="#16a34a"/>
+  <text x="450" y="492" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#166534">Donante aliado</text>
+  <text x="450" y="530" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#3f6212">Banco de Alimentos</text>
+</svg>

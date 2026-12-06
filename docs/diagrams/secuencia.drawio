@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T00:00:00.000Z" agent="Codex" version="27.0.5">
+  <diagram id="secuencia" name="Secuencia Surtido">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" background="none" defaultFontFamily="Noto Sans JP">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="P1" value="Almacenista" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="60" y="40" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="P2" value="App Web" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="290" y="40" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="P3" value="API Node.js" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="520" y="40" width="160" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="P4" value="SQL Server" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=12;fontFamily=Noto Sans JP;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="800" y="40" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="L1" style="endArrow=none;dashed=1;strokeColor=#94a3b8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="84" as="sourcePoint"/>
+            <mxPoint x="135" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L2" style="endArrow=none;dashed=1;strokeColor=#94a3b8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="84" as="sourcePoint"/>
+            <mxPoint x="365" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L3" style="endArrow=none;dashed=1;strokeColor=#94a3b8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="84" as="sourcePoint"/>
+            <mxPoint x="600" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L4" style="endArrow=none;dashed=1;strokeColor=#94a3b8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="875" y="84" as="sourcePoint"/>
+            <mxPoint x="875" y="640" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M1" value="1. Solicita surtir folio F-001" style="endArrow=classic;html=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135" y="130" as="sourcePoint"/>
+            <mxPoint x="365" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M2" value="2. POST /api/solicitudes/:id/surtir" style="endArrow=classic;html=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="185" as="sourcePoint"/>
+            <mxPoint x="600" y="185" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M3" style="endArrow=classic;html=1;strokeColor=#475569;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="235" as="sourcePoint"/>
+            <mxPoint x="600" y="268" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="665" y="235"/>
+              <mxPoint x="665" y="268"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M3T" value="3. BEGIN TRANSACTION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fontFamily=Noto Sans JP;" parent="1" vertex="1">
+          <mxGeometry x="675" y="236" width="145" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="M4" value="4. SELECT lotes elegibles (FEFO)" style="endArrow=classic;html=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="305" as="sourcePoint"/>
+            <mxPoint x="875" y="305" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M5" value="5. Lotes disponibles" style="endArrow=classic;html=1;dashed=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="875" y="355" as="sourcePoint"/>
+            <mxPoint x="600" y="355" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M6" value="6. INSERT SalidasLote&lt;br&gt;UPDATE Lotes.Existencia" style="endArrow=classic;html=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="405" as="sourcePoint"/>
+            <mxPoint x="875" y="405" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M7" value="7. UPDATE Solicitud = Confirmada" style="endArrow=classic;html=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="455" as="sourcePoint"/>
+            <mxPoint x="875" y="455" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M8" style="endArrow=classic;html=1;strokeColor=#475569;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="505" as="sourcePoint"/>
+            <mxPoint x="600" y="538" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="665" y="505"/>
+              <mxPoint x="665" y="538"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M8T" value="8. COMMIT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fontFamily=Noto Sans JP;" parent="1" vertex="1">
+          <mxGeometry x="675" y="506" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="M9" value="9. 200 OK + detalle del surtido" style="endArrow=classic;html=1;dashed=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="575" as="sourcePoint"/>
+            <mxPoint x="365" y="575" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="M10" value="10. Surtido confirmado" style="endArrow=classic;html=1;dashed=1;strokeColor=#475569;fontSize=10;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="620" as="sourcePoint"/>
+            <mxPoint x="135" y="620" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

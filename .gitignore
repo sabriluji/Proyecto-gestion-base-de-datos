@@ -1,0 +1,26 @@
+# Credenciales y entorno local
+.env
+.env.*
+!.env.example
+
+# Dependencias y logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+~$*
+
+# Herramientas internas y archivos ajenos al entregable
+.agents/
+docx/
+docx.zip
+skills-lock.json
+Sistema Streaming.docx
+
+# Borradores previos (se conserva Banco alimentos SemiFInal.sql y docs/)
+Banco alimentos SQL.sql
+Datos prueba.sql
+*.docx
