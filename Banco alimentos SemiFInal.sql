@@ -1102,25 +1102,17 @@ SET STATISTICS TIME OFF;
 --PIVOT
 --************************************************************
 SELECT Zona,
-	ISNULL([Octubre], 0) AS Octubre,
-	ISNULL([Noviembre], 0) AS Noviembre,
-	ISNULL([Diciembre], 0) AS Diciembre
+       [1] AS Ene, [2] AS Feb, [3] AS Mar, [4] AS Abr, [5] AS May, [6] AS Jun,
+       [7] AS Jul, [8] AS Ago, [9] AS Sep, [10] AS Oct, [11] AS Nov, [12] AS Dic
 FROM (
-	SELECT Organizaciones.Zona, Solicitudes.IdSolicitud,
-		CASE MONTH(Solicitudes.Fecha)
-			WHEN 10 THEN 'Octubre'
-			WHEN 11 THEN 'Noviembre'
-			WHEN 12 THEN 'Diciembre'
-		END AS Mes
-	FROM Solicitudes
-	INNER JOIN Organizaciones
-	ON Solicitudes.IdOrganizacion = Organizaciones.IdOrganizacion
-	WHERE Solicitudes.Estado = 'Confirmada'
+    SELECT o.Zona, s.IdSolicitud, MONTH(s.Fecha) AS Mes
+    FROM Organizaciones o
+    LEFT JOIN Solicitudes s
+        ON s.IdOrganizacion = o.IdOrganizacion
+       AND s.Estado = 'Confirmada'
 ) AS Origen
-PIVOT (
-	COUNT(IdSolicitud)
-	FOR Mes IN ([Octubre], [Noviembre], [Diciembre])
-) AS PivotZona
+PIVOT (COUNT(IdSolicitud) FOR Mes IN ([1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12])) AS P;
+
 
 --************************************
 --Tecnicas avanzadas
