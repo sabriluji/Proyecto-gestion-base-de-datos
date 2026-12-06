@@ -207,7 +207,34 @@ async function loadSalidas() {
 async function loadReporte(tipo) {
   const map = { pivot: '/api/reportes/pivot', vigencia: '/api/reportes/vigencia', ranking: '/api/reportes/ranking', fragmentacion: '/api/reportes/fragmentacion' };
   const res = await api(map[tipo]);
-  document.getElementById('reporte').textContent = JSON.stringify(res.data, null, 2);
+  const cont = document.getElementById('reporte');
+  if (tipo === 'fragmentacion' && res.status === 200) {
+    cont.innerHTML = `<h3 style="margin-top:14px;">Lotes_2025</h3>${tablaHtml(res.data.lotes_2025)}<h3 style="margin-top:18px;">Lotes_2026</h3>${tablaHtml(res.data.lotes_2026)}`;
+  } else {
+    renderTabla(cont, res);
+  }
+}
+
+// Tablas de solo lectura para Reportes y Descifrados.
+// Convierte el arreglo que devuelve la API en una tabla con el estilo global de la pagina.
+function tablaHtml(filas) {
+  if (!Array.isArray(filas) || filas.length === 0) return '<p class="msg">Sin datos para mostrar.</p>';
+  const cols = Object.keys(filas[0]);
+  const titulo = c => c.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+  const celda = (c, v) => {
+    if (c === 'Vigencia') {
+      const cls = v === 'Caducado' ? 'bad' : v === 'Por caducar' ? 'warn' : 'ok';
+      return `<span class="badge ${cls}">${esc(v)}</span>`;
+    }
+    if (/^(Recepcion|Caducidad|Fecha)/.test(c)) return esc(fmtFecha(v));
+    return esc(v == null ? '—' : v);
+  };
+  return `<div style="overflow-x:auto;"><table><thead><tr>${cols.map(c => `<th>${esc(titulo(c))}</th>`).join('')}</tr></thead>`
+    + `<tbody>${filas.map(f => `<tr>${cols.map(c => `<td>${celda(c, f[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function renderTabla(cont, res) {
+  cont.classList.remove('hidden');
+  cont.innerHTML = res.status === 200 ? tablaHtml(res.data) : `<p class="msg">${esc((res.data && res.data.error) || 'Error al cargar los datos')}</p>`;
 }
 
 // Donantes
@@ -239,7 +266,7 @@ async function registrarDonante() {
 }
 async function loadDonantesDesc() {
   const res = await api('/api/donantes/descifrados');
-  const pre = document.getElementById('donDesc'); pre.classList.remove('hidden'); pre.textContent = JSON.stringify(res.data, null, 2);
+  renderTabla(document.getElementById('donDesc'), res);
 }
 
 // Organizaciones
@@ -257,7 +284,7 @@ async function registrarOrg() {
 }
 async function loadOrgsDesc() {
   const res = await api('/api/organizaciones/descifradas');
-  const pre = document.getElementById('orgDesc'); pre.classList.remove('hidden'); pre.textContent = JSON.stringify(res.data, null, 2);
+  renderTabla(document.getElementById('orgDesc'), res);
 }
 
 // Alimentos
