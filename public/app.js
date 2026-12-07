@@ -1,14 +1,59 @@
 // app.js - logica del frontend (portal banco de alimentos)
+const SESSION_KEY = 'banco_session';
+const MODULE_KEY = 'banco_module';
+const REPORTE_KEY = 'banco_reporte';
+
 let token = null;
 let role = null;
 let orgId = null;
+let currentUser = null;
+let reporteActual = localStorage.getItem(REPORTE_KEY) || 'pivot';
+
+function saveSession(data) {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      token: data.token,
+      username: data.username,
+      role: data.role,
+      orgId: data.orgId || null,
+      idDonante: data.idDonante || null
+    }));
+  } catch (_) {}
+}
+
+function clearSession() {
+  token = null; role = null; orgId = null; currentUser = null;
+  try {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(MODULE_KEY);
+    localStorage.removeItem(REPORTE_KEY);
+  } catch (_) {}
+}
+
+function isTokenExpired(jwtToken) {
+  try {
+    const parts = String(jwtToken || '').split('.');
+    if (parts.length !== 3) return true;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.exp && Date.now() >= payload.exp * 1000) return true;
+    return false;
+  } catch (_) {
+    return true;
+  }
+}
 
 async function api(path, opts = {}) {
   opts.headers = opts.headers || {};
+  opts.cache = 'no-store';
   if (token) opts.headers['Authorization'] = 'Bearer ' + token;
   if (opts.body && !opts.headers['Content-Type']) opts.headers['Content-Type'] = 'application/json';
   const r = await fetch(path, opts);
   const text = await r.text();
+  if (r.status === 401 && token && !String(path).startsWith('/api/auth/login')) {
+    clearSession();
+    setNavSession(false);
+    document.getElementById('workspace')?.classList.add('hidden');
+  }
   try { return { status: r.status, data: JSON.parse(text) }; }
   catch { return { status: r.status, data: text }; }
 }
@@ -32,15 +77,12 @@ async function login() {
   return doLogin(document.getElementById('user').value, document.getElementById('pass').value);
 }
 
-// doLogin: valida credenciales y decide a donde va el usuario segun su rol.
-async function doLogin(u, p) {
-  const res = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) });
-  if (res.status !== 200) {
-    document.getElementById('loginMsg').textContent = 'Credenciales invalidas';
-    return false;
-  }
-  token = res.data.token; role = res.data.role; orgId = res.data.orgId || null;
-  closeAuth();
+// applySessionUI: configura la interfaz segun el rol del usuario autenticado.
+function applySessionUI(data, fromRestore = false) {
+  token = data.token;
+  role = data.role;
+  orgId = data.orgId || null;
+  currentUser = data.username || null;
   setNavSession(true);
   if (role === 'Donante') {
     // El donante no ve los modulos internos: solo su portal.
@@ -60,10 +102,45 @@ async function doLogin(u, p) {
     document.getElementById('modulos')?.classList.remove('hidden');
     document.getElementById('cardPersonal')?.classList.toggle('hidden', role !== 'Administrador');
     const who = document.getElementById('who');
-    if (who) who.textContent = res.data.username + ' (' + role + ')';
+    if (who) who.textContent = (data.username || '') + ' (' + role + ')';
     loadKpis(); loadLotes(); loadSolicitudes();
-    document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const savedMod = fromRestore ? localStorage.getItem(MODULE_KEY) : null;
+    if (savedMod && (savedMod !== 'usuarios' || role === 'Administrador')) {
+      show(savedMod);
+    } else if (!fromRestore) {
+      document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
+}
+
+// restoreSession: mantiene la sesion activa al recargar la pagina (F5).
+function restoreSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || !saved.token || !saved.role || isTokenExpired(saved.token)) {
+      clearSession();
+      return false;
+    }
+    applySessionUI(saved, true);
+    return true;
+  } catch (_) {
+    clearSession();
+    return false;
+  }
+}
+
+// doLogin: valida credenciales y decide a donde va el usuario segun su rol.
+async function doLogin(u, p) {
+  const res = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) });
+  if (res.status !== 200) {
+    document.getElementById('loginMsg').textContent = 'Credenciales invalidas';
+    return false;
+  }
+  saveSession(res.data);
+  closeAuth();
+  applySessionUI(res.data, false);
   return true;
 }
 
@@ -127,13 +204,14 @@ function openView(name) {
   }
 }
 
-function logout() { token = null; role = null; location.reload(); }
+function logout() { clearSession(); location.reload(); }
 
 function toggle(id) { document.getElementById(id).classList.toggle('hidden'); }
 
 function show(name) {
   if (!token) { openAuth('login'); return; }
   if (name === 'usuarios' && role !== 'Administrador') return;
+  try { localStorage.setItem(MODULE_KEY, name); } catch (_) {}
   document.querySelectorAll('#workspace section').forEach(s => { if (s.id && s.id !== 'modulos') s.classList.add('hidden'); });
   const sec = document.getElementById(name);
   if (sec) sec.classList.remove('hidden');
@@ -143,7 +221,7 @@ function show(name) {
   if (name === 'lotes') loadLotes();
   if (name === 'solicitudes') loadSolicitudes();
   if (name === 'salidas') loadSalidas();
-  if (name === 'reportes') {}
+  if (name === 'reportes') loadReporte(reporteActual);
 }
 
 async function loadKpis() {
@@ -168,7 +246,7 @@ async function recibirLote() {
   const body = { idDonante: parseInt(document.getElementById('lDon').value, 10), idAlimento: parseInt(document.getElementById('lAli').value, 10), caducidad: document.getElementById('lCad').value, existencia: parseInt(document.getElementById('lExi').value, 10) };
   const res = await api('/api/lotes', { method: 'POST', body: JSON.stringify(body) });
   document.getElementById('loteMsg').textContent = res.status === 200 ? res.data.mensaje : (res.data.error || 'Error');
-  if (res.status === 200) loadLotes();
+  if (res.status === 200) { loadLotes(); refreshReporteSiVisible(); loadInicio(); }
 }
 async function loadSolicitudes() {
   const res = await api('/api/solicitudes');
@@ -191,7 +269,7 @@ async function registrarSolicitud() {
 async function surtir(id) {
   const res = await api('/api/solicitudes/' + id + '/surtir', { method: 'POST' });
   alert(res.status === 200 ? res.data.mensaje : (res.data.error || 'Error'));
-  loadSolicitudes(); loadLotes(); loadSalidas();
+  loadSolicitudes(); loadLotes(); loadSalidas(); refreshReporteSiVisible(); loadInicio();
 }
 async function loadSalidas() {
   const res = await api('/api/salidas');
@@ -206,13 +284,22 @@ async function loadSalidas() {
 }
 async function loadReporte(tipo) {
   const map = { pivot: '/api/reportes/pivot', vigencia: '/api/reportes/vigencia', ranking: '/api/reportes/ranking', fragmentacion: '/api/reportes/fragmentacion' };
-  const res = await api(map[tipo]);
+  const clave = map[tipo] ? tipo : (map[reporteActual] ? reporteActual : 'pivot');
+  reporteActual = clave;
+  try { localStorage.setItem(REPORTE_KEY, clave); } catch (_) {}
   const cont = document.getElementById('reporte');
-  if (tipo === 'fragmentacion' && res.status === 200) {
+  if (cont) cont.textContent = 'Cargando reporte…';
+  const res = await api(map[clave]);
+  if (!cont) return;
+  if (clave === 'fragmentacion' && res.status === 200) {
     cont.innerHTML = `<h3 style="margin-top:14px;">Lotes_2025</h3>${tablaHtml(res.data.lotes_2025)}<h3 style="margin-top:18px;">Lotes_2026</h3>${tablaHtml(res.data.lotes_2026)}`;
   } else {
     renderTabla(cont, res);
   }
+}
+function refreshReporteSiVisible() {
+  const sec = document.getElementById('reportes');
+  if (sec && !sec.classList.contains('hidden')) loadReporte(reporteActual);
 }
 
 // Tablas de solo lectura para Reportes y Descifrados.
@@ -1248,5 +1335,10 @@ async function loadInicio() {
   }
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadInicio);
-else loadInicio();
+function initApp() {
+  loadInicio();
+  restoreSession();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+else initApp();

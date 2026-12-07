@@ -1264,6 +1264,28 @@ SELECT IdLote, IdDonante, IdAlimento, Recepcion, Caducidad, Existencia
 FROM Lotes
 WHERE YEAR(Recepcion) = 2026
 
+--Trigger para mantener sincronizada la fragmentacion horizontal (Lotes_2025 / Lotes_2026)
+CREATE TRIGGER trg_sync_LotesFragmentacion
+ON Lotes
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	DELETE FROM Lotes_2025 WHERE IdLote IN (SELECT IdLote FROM deleted);
+	DELETE FROM Lotes_2026 WHERE IdLote IN (SELECT IdLote FROM deleted);
+
+	INSERT INTO Lotes_2025(IdLote, IdDonante, IdAlimento, Recepcion, Caducidad, Existencia)
+	SELECT IdLote, IdDonante, IdAlimento, Recepcion, Caducidad, Existencia
+	FROM inserted
+	WHERE YEAR(Recepcion) = 2025;
+
+	INSERT INTO Lotes_2026(IdLote, IdDonante, IdAlimento, Recepcion, Caducidad, Existencia)
+	SELECT IdLote, IdDonante, IdAlimento, Recepcion, Caducidad, Existencia
+	FROM inserted
+	WHERE YEAR(Recepcion) = 2026;
+END
+
 SELECT * FROM Lotes_2025
 SELECT * FROM Lotes_2026
 
