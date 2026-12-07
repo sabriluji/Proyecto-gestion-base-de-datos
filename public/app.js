@@ -243,7 +243,7 @@ async function loadLotes() {
   loadKpis();
 }
 async function recibirLote() {
-  const body = { idDonante: parseInt(document.getElementById('lDon').value, 10), idAlimento: parseInt(document.getElementById('lAli').value, 10), caducidad: document.getElementById('lCad').value, existencia: parseInt(document.getElementById('lExi').value, 10) };
+  const body = { idDonante: parseInt(document.getElementById('lDon').value, 10), idAlimento: parseInt(document.getElementById('lAli').value, 10), caducidad: document.getElementById('lCad').value, existencia: Number(document.getElementById('lExi').value) };
   const res = await api('/api/lotes', { method: 'POST', body: JSON.stringify(body) });
   document.getElementById('loteMsg').textContent = res.status === 200 ? res.data.mensaje : (res.data.error || 'Error');
   if (res.status === 200) { loadLotes(); refreshReporteSiVisible(); loadInicio(); }
@@ -261,7 +261,7 @@ async function loadSolicitudes() {
   loadKpis();
 }
 async function registrarSolicitud() {
-  const body = { idOrganizacion: parseInt(document.getElementById('sOrg').value, 10), idAlimento: parseInt(document.getElementById('sAli').value, 10), cantidad: parseInt(document.getElementById('sCant').value, 10) };
+  const body = { idOrganizacion: parseInt(document.getElementById('sOrg').value, 10), idAlimento: parseInt(document.getElementById('sAli').value, 10), cantidad: Number(document.getElementById('sCant').value) };
   const res = await api('/api/solicitudes', { method: 'POST', body: JSON.stringify(body) });
   document.getElementById('solMsg').textContent = res.status === 200 ? res.data.mensaje : (res.data.error || 'Error');
   if (res.status === 200) loadSolicitudes();
@@ -583,7 +583,7 @@ async function registrarLoteDonante() {
   const idAlimento = parseInt(document.getElementById('plAlimento').value, 10);
   const recepcion = document.getElementById('plRecepcion').value;
   const caducidad = document.getElementById('plCaducidad').value;
-  const existencia = parseInt(document.getElementById('plExistencia').value, 10);
+  const existencia = Number(document.getElementById('plExistencia').value);
   const msg = document.getElementById('plMsg');
   msg.textContent = '';
   if (!idAlimento || !recepcion || !caducidad || !existencia) {
@@ -902,7 +902,7 @@ async function enviarSolicitudOrg() {
   const detalles = [];
   for (const row of rows) {
     const idAlimento = parseInt(row.querySelector('.po-alimento').value, 10);
-    const cantidad = parseInt(row.querySelector('.po-cant').value, 10);
+    const cantidad = Number(row.querySelector('.po-cant').value);
     if (!idAlimento) { msg.textContent = 'Selecciona un alimento en cada renglón'; return; }
     if (!Number.isInteger(cantidad) || cantidad <= 0) { msg.textContent = 'Cada cantidad debe ser un número mayor a cero'; return; }
     detalles.push({ idAlimento, cantidad });
