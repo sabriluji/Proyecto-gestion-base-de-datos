@@ -99,8 +99,11 @@ router.post('/solicitudes', authMiddleware, requireRole('Representante'), async 
 
     const entrada = Array.isArray(req.body.detalles) ? req.body.detalles : [];
     const detalles = entrada
-      .map(d => ({ idAlimento: parseInt(d.idAlimento, 10), cantidad: parseInt(d.cantidad, 10) }))
-      .filter(d => Number.isInteger(d.idAlimento) && Number.isInteger(d.cantidad) && d.cantidad > 0);
+      .map(d => ({ idAlimento: parseInt(d.idAlimento, 10), cantidad: Number(d.cantidad) }));
+
+    if (detalles.some(d => !Number.isInteger(d.idAlimento) || !Number.isInteger(d.cantidad) || d.cantidad <= 0)) {
+      return res.status(400).json({ error: 'Cada renglon debe tener un alimento y una cantidad entera mayor a cero' });
+    }
 
     if (detalles.length === 0) {
       return res.status(400).json({ error: 'Agrega al menos un alimento con cantidad mayor a cero' });
