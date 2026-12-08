@@ -1,7 +1,7 @@
 # Credenciales y entorno local
 .env
 .env.*
-!.env.example
+.env.example
 
 # Dependencias y logs
 node_modules/
@@ -22,7 +22,14 @@ docx.zip
 skills-lock.json
 Sistema Streaming.docx
 
-# Borradores previos (se conserva Banco alimentos SemiFInal.sql y docs/)
+# Borradores previos y exportaciones locales no incluidas en el entregable final
 Banco alimentos SQL.sql
 Datos prueba.sql
+sql/
+docs/*.md
+docs/diagrams/*.png
+docs/diagrams/*.svg
+docs/diagrams/*.json
+*.pptx
 *.docx
+!docs/Banco de Alimentos.docx
