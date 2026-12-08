@@ -12,6 +12,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 ~$*
+*.bkp
+.$*
 
 # Herramientas internas y archivos ajenos al entregable
 .agents/

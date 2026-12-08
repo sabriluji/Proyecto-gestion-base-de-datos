@@ -1,347 +1,283 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" agent="draw-io-skill" version="24.7.17">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
   <diagram id="secuencia" name="Diagrama de Secuencia">
-    <mxGraphModel dx="1720" dy="1240" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1220" math="0" shadow="0" defaultFontFamily="Segoe UI">
+    <mxGraphModel dx="1895" dy="1225" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1220" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        
-  <mxCell id="title" value="Diagrama de Secuencia — Captura y Surtido Transaccional FEFO" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontFamily=Segoe UI;fontColor=#172033;fillColor=none;strokeColor=none;" vertex="1" parent="1">
-    <mxGeometry x="48" y="20" width="980" height="36" as="geometry"/>
-  </mxCell>
-  <mxCell id="subtitle" value="Participantes (instancia:Clase), líneas de vida, barras de activación, mensajes diferenciados y fragmentos combinados (loop / alt)" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontFamily=Segoe UI;fontColor=#56657A;fillColor=none;strokeColor=none;" vertex="1" parent="1">
-    <mxGeometry x="48" y="56" width="1100" height="24" as="geometry"/>
-  </mxCell>
-
-
-  <mxCell id="fr_loop_det" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F8FBFF;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
-    <mxGeometry x="520" y="444" width="1140" height="384" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="fr_loop_fefo" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F4FBF9;strokeColor=#0F766E;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#0F766E;" vertex="1" parent="1">
-    <mxGeometry x="768" y="540" width="868" height="268" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="fr_alt_commit" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F9FAFC;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
-    <mxGeometry x="296" y="856" width="1364" height="248" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="alt_div" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#DC2626;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="296" y="996" as="sourcePoint"/>
-      <mxPoint x="1660" y="996" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-
-  <mxCell id="p_rep" value="&lt;u&gt;rep : Representante&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#2F80ED;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="50" y="108" width="172" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_rep_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="136" y="166" as="sourcePoint"/>
-      <mxPoint x="136" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_alm" value="&lt;u&gt;alm : Almacenista&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#1E3A8A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="274" y="108" width="164" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_alm_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="356" y="166" as="sourcePoint"/>
-      <mxPoint x="356" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_sol" value="&lt;u&gt;sol : Solicitud&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F80ED;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="506" y="108" width="156" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_sol_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="584" y="166" as="sourcePoint"/>
-      <mxPoint x="584" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_srv" value="&lt;u&gt;srv : ServicioSurtidoFEFO&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF4F8;strokeColor=#1E3A8A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="734" y="108" width="204" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_srv_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="836" y="166" as="sourcePoint"/>
-      <mxPoint x="836" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_lot" value="&lt;u&gt;lote : Lote&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="1022" y="108" width="148" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_lot_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="1096" y="166" as="sourcePoint"/>
-      <mxPoint x="1096" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_sal" value="&lt;u&gt;salida : SalidaLote&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="1232" y="108" width="168" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_sal_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="1316" y="166" as="sourcePoint"/>
-      <mxPoint x="1316" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="p_aud" value="&lt;u&gt;aud : RegistroAuditoria&lt;/u&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-    <mxGeometry x="1466" y="108" width="196" height="46" as="geometry"/>
-  </mxCell>
-  <mxCell id="p_aud_life" value="" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" edge="1" parent="1">
-    <mxGeometry relative="1" as="geometry">
-      <mxPoint x="1564" y="166" as="sourcePoint"/>
-      <mxPoint x="1564" y="1136" as="targetPoint"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="fr_loop_det_guard" value="[Por cada renglón en sol.detalles]" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F8FBFF;strokeColor=none;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
-    <mxGeometry x="594" y="446" width="440" height="22" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="fr_loop_fefo_guard" value="[restante &gt; 0 y existan lotes elegibles]" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F4FBF9;strokeColor=none;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
-    <mxGeometry x="842" y="542" width="440" height="22" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="fr_alt_commit_guard" value="[restante == 0 : stock suficiente → COMMIT TRANSACTION]" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F9FAFC;strokeColor=none;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
-    <mxGeometry x="370" y="858" width="440" height="22" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="alt_else_lbl" value="[else : restante &gt; 0 (producto insuficiente → ROLLBACK TRANSACTION)]" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#B91C1C;fillColor=#F9FAFC;strokeColor=none;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
-    <mxGeometry x="376" y="1002" width="452" height="22" as="geometry"/>
-  </mxCell>
-
-
-  <mxCell id="act_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2F80ED;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="129" y="196" width="14" height="170" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2F80ED;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="577" y="206" width="14" height="150" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1557" y="302" width="14" height="30" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="349" y="396" width="14" height="692" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="829" y="404" width="14" height="678" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1089" y="494" width="14" height="32" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1089" y="586" width="14" height="30" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_9" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1309" y="638" width="14" height="68" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_10" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1089" y="728" width="14" height="62" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_11" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1557" y="760" width="14" height="28" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_12" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="577" y="892" width="14" height="62" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_13" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1557" y="922" width="14" height="28" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="act_14" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.2;" vertex="1" parent="1">
-    <mxGeometry x="1557" y="1030" width="14" height="28" as="geometry"/>
-  </mxCell>
-
-  <mxCell id="msg_15" value="1: «create» capturarSolicitud(renglones)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#15803D;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="143" y="210" as="sourcePoint"/>
-      <mxPoint x="577" y="210" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="self_16" value="2: generarFolio() [Seq_Folios]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#2F80ED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
-    <mxGeometry x="0.1" y="10" relative="1" as="geometry">
-      <mxPoint x="591" y="230" as="sourcePoint"/>
-      <mxPoint x="591" y="256" as="targetPoint"/>
-      <Array as="points">
-        <mxPoint x="633" y="230"/>
-        <mxPoint x="633" y="256"/>
-      </Array>
-      <mxPoint x="6" as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="self_17" value="3: agregarDetalle(alimento, cantidad)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#2F80ED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
-    <mxGeometry x="0.1" y="10" relative="1" as="geometry">
-      <mxPoint x="591" y="268" as="sourcePoint"/>
-      <mxPoint x="591" y="294" as="targetPoint"/>
-      <Array as="points">
-        <mxPoint x="633" y="268"/>
-        <mxPoint x="633" y="294"/>
-      </Array>
-      <mxPoint x="6" as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_18" value="4: registrarCambio(&quot;Solicitud&quot;, &quot;INSERT&quot;, usuario)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="591" y="316" as="sourcePoint"/>
-      <mxPoint x="1557" y="316" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_19" value="5: folio (Estado = Pendiente)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="577" y="352" as="sourcePoint"/>
-      <mxPoint x="143" y="352" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_20" value="6: surtirSolicitud(sol)  [BEGIN TRANSACTION]" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="363" y="408" as="sourcePoint"/>
-      <mxPoint x="829" y="408" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_21" value="7: obtenerLotesElegibles(alimento, hoy)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="843" y="498" as="sourcePoint"/>
-      <mxPoint x="1089" y="498" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_22" value="8: lotesOrdenados [Caducidad ASC, IdLote ASC]" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="1089" y="524" as="sourcePoint"/>
-      <mxPoint x="843" y="524" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_23" value="9: esElegible(hoy)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="843" y="590" as="sourcePoint"/>
-      <mxPoint x="1089" y="590" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_24" value="10: true (vigente y existencia &gt; 0)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="1089" y="614" as="sourcePoint"/>
-      <mxPoint x="843" y="614" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_25" value="11: «create» SalidaLote(detalle, lote, tomar)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#15803D;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="843" y="646" as="sourcePoint"/>
-      <mxPoint x="1309" y="646" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="self_26" value="12: validarCorrespondencia(det, lot)
-[trg_val_SalidasLote]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#16A34A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
-    <mxGeometry x="0.1" y="10" relative="1" as="geometry">
-      <mxPoint x="1323" y="666" as="sourcePoint"/>
-      <mxPoint x="1323" y="696" as="targetPoint"/>
-      <Array as="points">
-        <mxPoint x="1365" y="666"/>
-        <mxPoint x="1365" y="696"/>
-      </Array>
-      <mxPoint x="6" as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_27" value="13: descontarExistencia(tomar)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="843" y="734" as="sourcePoint"/>
-      <mxPoint x="1089" y="734" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_28" value="14: registrarCambio(&quot;Lote&quot;, &quot;UPDATE&quot;, usuario)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="1103" y="768" as="sourcePoint"/>
-      <mxPoint x="1557" y="768" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_29" value="15: confirmar()  [COMMIT TRANSACTION]" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="829" y="900" as="sourcePoint"/>
-      <mxPoint x="591" y="900" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_30" value="16: registrarCambio(&quot;Solicitud&quot;, &quot;UPDATE&quot;, usuario)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="591" y="930" as="sourcePoint"/>
-      <mxPoint x="1557" y="930" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_31" value="17: true (&quot;Solicitud surtida y confirmada&quot;)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="829" y="972" as="sourcePoint"/>
-      <mxPoint x="363" y="972" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_32" value="18: registrarError(&quot;SurtirSolicitud&quot;, 50005, msg)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="843" y="1042" as="sourcePoint"/>
-      <mxPoint x="1557" y="1042" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="msg_33" value="19: THROW 50005 (&quot;Producto insuficiente&quot;)" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#DC2626;" edge="1" parent="1">
-    <mxGeometry y="6" relative="1" as="geometry">
-      <mxPoint x="829" y="1076" as="sourcePoint"/>
-      <mxPoint x="363" y="1076" as="targetPoint"/>
-      <mxPoint as="offset"/>
-    </mxGeometry>
-  </mxCell>
-
-  <mxCell id="leg" value="Leyenda UML:   ——▶ Mensaje síncrono     ——&gt; Mensaje asíncrono (auditoría)     - - &gt; Creación («create») / Retorno     [loop / alt] Fragmentos combinados" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6E0EA;strokeWidth=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#56657A;align=center;verticalAlign=middle;" vertex="1" parent="1">
-    <mxGeometry x="48" y="1152" width="1612" height="38" as="geometry"/>
-  </mxCell>
-
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fr_loop_det" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F8FBFF;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" value="loop" vertex="1">
+          <mxGeometry height="384" width="1140" x="520" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_loop_fefo" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F4FBF9;strokeColor=#0F766E;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#0F766E;" value="loop" vertex="1">
+          <mxGeometry height="268" width="868" x="768" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_commit" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=64;height=24;rounded=0;fillColor=#F9FAFC;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" value="alt" vertex="1">
+          <mxGeometry height="248" width="1364" x="296" y="856" as="geometry" />
+        </mxCell>
+        <mxCell id="alt_div" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#DC2626;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="296" y="996" as="sourcePoint" />
+            <mxPoint x="1660" y="996" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_rep" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#2F80ED;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;rep : Representante&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="172" x="50" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_rep_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="136" y="166" as="sourcePoint" />
+            <mxPoint x="136" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_alm" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EAF3FF;strokeColor=#1E3A8A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;alm : Almacenista&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="164" x="274" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_alm_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="356" y="166" as="sourcePoint" />
+            <mxPoint x="356" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_sol" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F80ED;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;sol : Solicitud&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="156" x="506" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sol_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="584" y="166" as="sourcePoint" />
+            <mxPoint x="584" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_srv" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EEF4F8;strokeColor=#1E3A8A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;srv : ServicioSurtidoFEFO&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="204" x="734" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_srv_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="836" y="166" as="sourcePoint" />
+            <mxPoint x="836" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_lot" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;lote : Lote&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="148" x="1022" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_lot_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1096" y="166" as="sourcePoint" />
+            <mxPoint x="1096" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_sal" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;salida : SalidaLote&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="168" x="1232" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sal_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1316" y="166" as="sourcePoint" />
+            <mxPoint x="1316" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p_aud" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12.5;fontStyle=1;fontColor=#172033;" value="&lt;u&gt;aud : RegistroAuditoria&lt;/u&gt;" vertex="1">
+          <mxGeometry height="46" width="196" x="1466" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_aud_life" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=6 5;html=1;strokeColor=#94A3B8;strokeWidth=1.4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1564" y="166" as="sourcePoint" />
+            <mxPoint x="1564" y="1136" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fr_loop_det_guard" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F8FBFF;strokeColor=none;spacingLeft=4;spacingRight=4;" value="[Por cada renglón en sol.detalles]" vertex="1">
+          <mxGeometry height="22" width="440" x="594" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_loop_fefo_guard" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F4FBF9;strokeColor=none;spacingLeft=4;spacingRight=4;" value="[restante &gt; 0 y existan lotes elegibles]" vertex="1">
+          <mxGeometry height="22" width="440" x="842" y="542" as="geometry" />
+        </mxCell>
+        <mxCell id="fr_alt_commit_guard" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#172033;fillColor=#F9FAFC;strokeColor=none;spacingLeft=4;spacingRight=4;" value="[restante == 0 : stock suficiente → COMMIT TRANSACTION]" vertex="1">
+          <mxGeometry height="22" width="440" x="370" y="858" as="geometry" />
+        </mxCell>
+        <mxCell id="alt_else_lbl" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=11.5;fontStyle=1;fontColor=#B91C1C;fillColor=#F9FAFC;strokeColor=none;spacingLeft=4;spacingRight=4;" value="[else : restante &gt; 0 (producto insuficiente → ROLLBACK TRANSACTION)]" vertex="1">
+          <mxGeometry height="22" width="452" x="376" y="1002" as="geometry" />
+        </mxCell>
+        <mxCell id="act_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2F80ED;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="170" width="14" x="129" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="act_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2F80ED;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="150" width="14" x="577" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="act_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="30" width="14" x="1557" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="act_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="692" width="14" x="349" y="396" as="geometry" />
+        </mxCell>
+        <mxCell id="act_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="678" width="14" x="829" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="act_7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="32" width="14" x="1089" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="act_8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="30" width="14" x="1089" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="act_9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="68" width="14" x="1309" y="638" as="geometry" />
+        </mxCell>
+        <mxCell id="act_10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="62" width="14" x="1089" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="act_11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="28" width="14" x="1557" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="act_12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="62" width="14" x="577" y="892" as="geometry" />
+        </mxCell>
+        <mxCell id="act_13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="28" width="14" x="1557" y="922" as="geometry" />
+        </mxCell>
+        <mxCell id="act_14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="28" width="14" x="1557" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_15" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#15803D;" value="1: «create» capturarSolicitud(renglones)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="143" y="210" as="sourcePoint" />
+            <mxPoint x="577" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#2F80ED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" value="2: generarFolio() [Seq_Folios]">
+          <mxGeometry relative="1" x="0.1" y="10" as="geometry">
+            <mxPoint x="6" as="offset" />
+            <Array as="points">
+              <mxPoint x="633" y="230" />
+              <mxPoint x="633" y="256" />
+            </Array>
+            <mxPoint x="591" y="230" as="sourcePoint" />
+            <mxPoint x="591" y="256" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_17" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#2F80ED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" value="3: agregarDetalle(alimento, cantidad)">
+          <mxGeometry relative="1" x="0.1" y="10" as="geometry">
+            <mxPoint x="6" as="offset" />
+            <Array as="points">
+              <mxPoint x="633" y="268" />
+              <mxPoint x="633" y="294" />
+            </Array>
+            <mxPoint x="591" y="268" as="sourcePoint" />
+            <mxPoint x="591" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" value="4: registrarCambio(&quot;Solicitud&quot;, &quot;INSERT&quot;, usuario)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="591" y="316" as="sourcePoint" />
+            <mxPoint x="1557" y="316" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_19" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" value="5: folio (Estado = Pendiente)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="577" y="352" as="sourcePoint" />
+            <mxPoint x="143" y="352" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_20" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" value="6: surtirSolicitud(sol)  [BEGIN TRANSACTION]">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="363" y="408" as="sourcePoint" />
+            <mxPoint x="829" y="408" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_21" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" value="7: obtenerLotesElegibles(alimento, hoy)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="843" y="498" as="sourcePoint" />
+            <mxPoint x="1089" y="498" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_22" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" value="8: lotesOrdenados [Caducidad ASC, IdLote ASC]">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1089" y="524" as="sourcePoint" />
+            <mxPoint x="843" y="524" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_23" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" value="9: esElegible(hoy)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="843" y="590" as="sourcePoint" />
+            <mxPoint x="1089" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_24" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" value="10: true (vigente y existencia &gt; 0)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1089" y="614" as="sourcePoint" />
+            <mxPoint x="843" y="614" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#15803D;" value="11: «create» SalidaLote(detalle, lote, tomar)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="843" y="646" as="sourcePoint" />
+            <mxPoint x="1309" y="646" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_26" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#16A34A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#172033;align=left;labelBackgroundColor=#FFFFFF;" value="12: validarCorrespondencia(det, lot) [trg_val_SalidasLote]">
+          <mxGeometry relative="1" x="0.1" y="10" as="geometry">
+            <mxPoint x="6" as="offset" />
+            <Array as="points">
+              <mxPoint x="1365" y="666" />
+              <mxPoint x="1365" y="696" />
+            </Array>
+            <mxPoint x="1323" y="666" as="sourcePoint" />
+            <mxPoint x="1323" y="696" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_27" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" value="13: descontarExistencia(tomar)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="843" y="734" as="sourcePoint" />
+            <mxPoint x="1089" y="734" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_28" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" value="14: registrarCambio(&quot;Lote&quot;, &quot;UPDATE&quot;, usuario)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1103" y="768" as="sourcePoint" />
+            <mxPoint x="1557" y="768" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_29" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=block;endFill=1;endSize=9;strokeColor=#1E3A8A;strokeWidth=1.5;" value="15: confirmar()  [COMMIT TRANSACTION]">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="829" y="900" as="sourcePoint" />
+            <mxPoint x="591" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_30" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" value="16: registrarCambio(&quot;Solicitud&quot;, &quot;UPDATE&quot;, usuario)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="591" y="930" as="sourcePoint" />
+            <mxPoint x="1557" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_31" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#56657A;strokeWidth=1.4;fontColor=#56657A;" value="17: true (&quot;Solicitud surtida y confirmada&quot;)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="829" y="972" as="sourcePoint" />
+            <mxPoint x="363" y="972" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_32" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;endArrow=open;endSize=9;strokeColor=#D97706;strokeWidth=1.5;" value="18: registrarError(&quot;SurtirSolicitud&quot;, 50005, msg)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="843" y="1042" as="sourcePoint" />
+            <mxPoint x="1557" y="1042" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_33" edge="1" parent="1" style="html=1;fontFamily=Segoe UI;fontSize=11.5;fontColor=#172033;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;dashed=1;dashPattern=6 4;endArrow=open;endSize=9;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#DC2626;" value="19: THROW 50005 (&quot;Producto insuficiente&quot;)">
+          <mxGeometry relative="1" y="6" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="829" y="1076" as="sourcePoint" />
+            <mxPoint x="363" y="1076" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
