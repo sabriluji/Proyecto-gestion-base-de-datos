@@ -43,7 +43,7 @@ router.post('/', authMiddleware, requireRole('Representante', 'Administrador'), 
   try {
     const idOrganizacion = parseInt(req.body && req.body.idOrganizacion, 10);
     const idAlimento = parseInt(req.body && req.body.idAlimento, 10);
-    const cantidad = parseInt(req.body && req.body.cantidad, 10);
+    const cantidad = Number(req.body && req.body.cantidad);
     if (!Number.isInteger(idOrganizacion) || !Number.isInteger(idAlimento) || !Number.isInteger(cantidad) || cantidad <= 0) {
       return res.status(400).json({ error: 'Organizacion, alimento y cantidad entera positiva son obligatorios' });
     }

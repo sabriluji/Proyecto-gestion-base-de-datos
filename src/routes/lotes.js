@@ -25,7 +25,7 @@ router.post('/', authMiddleware, requireRole('Almacenista', 'Administrador'), as
   try {
     const idDonante = parseInt(req.body && req.body.idDonante, 10);
     const idAlimento = parseInt(req.body && req.body.idAlimento, 10);
-    const existencia = parseInt(req.body && req.body.existencia, 10);
+    const existencia = Number(req.body && req.body.existencia);
     const caducidad = req.body && req.body.caducidad;
     if (!Number.isInteger(idDonante) || !Number.isInteger(idAlimento) || !caducidad || !Number.isInteger(existencia) || existencia <= 0) {
       return res.status(400).json({ error: 'Donante, alimento, caducidad y existencia entera positiva son obligatorios' });

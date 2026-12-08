@@ -89,9 +89,9 @@ router.post('/lotes', authMiddleware, requireRole('Donante'), async (req, res) =
 
   const { idAlimento, recepcion, caducidad, existencia } = req.body || {};
   const idAlim = parseInt(idAlimento, 10);
-  const cant = parseInt(existencia, 10);
-  if (!idAlim || !recepcion || !caducidad || !cant || cant <= 0) {
-    return res.status(400).json({ error: 'Completa alimento, fechas y existencia (mayor a cero)' });
+  const cant = Number(existencia);
+  if (!idAlim || !recepcion || !caducidad || !Number.isInteger(cant) || cant <= 0) {
+    return res.status(400).json({ error: 'Completa alimento, fechas y existencia (entero mayor a cero)' });
   }
   if (String(caducidad) < String(recepcion)) {
     return res.status(400).json({ error: 'La caducidad no puede ser anterior a la recepcion' });
